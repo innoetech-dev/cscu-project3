@@ -1,0 +1,38 @@
+services:
+  frontend:
+    build: ./frontend
+    container_name: project3-frontend
+    depends_on:
+      - dotnet-api
+      - go-api
+    networks:
+      - polyglot-network
+
+  dotnet-api:
+    build: ./dotnet-api
+    container_name: project3-dotnet-api
+    networks:
+      - polyglot-network
+
+  go-api:
+    build: ./go-api
+    container_name: project3-go-api
+    networks:
+      - polyglot-network
+
+  nginx:
+    build: ./nginx
+    container_name: project3-nginx
+    ports:
+      - "80:80"
+    depends_on:
+      - frontend
+      - dotnet-api
+      - go-api
+    networks:
+      - polyglot-network
+
+networks:
+  polyglot-network:
+    name: polyglot-network
+    driver: bridge

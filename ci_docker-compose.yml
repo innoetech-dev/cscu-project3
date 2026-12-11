@@ -1,0 +1,38 @@
+services:
+  frontend:
+    image: YOUR_DOCKERHUB_USERNAME/project3-frontend:YOUR_SHA
+    container_name: project3-frontend
+    depends_on:
+      - dotnet-api
+      - go-api
+    networks:
+      - polyglot-network
+
+  dotnet-api:
+    image: YOUR_DOCKERHUB_USERNAME/project3-dotnet-api:YOUR_SHA
+    container_name: project3-dotnet-api
+    networks:
+      - polyglot-network
+
+  go-api:
+    image: YOUR_DOCKERHUB_USERNAME/project3-go-api:YOUR_SHA
+    container_name: project3-go-api
+    networks:
+      - polyglot-network
+
+  nginx:
+    image: YOUR_DOCKERHUB_USERNAME/project3-nginx:YOUR_SHA
+    container_name: project3-nginx
+    ports:
+      - "80:80"
+    depends_on:
+      - frontend
+      - dotnet-api
+      - go-api
+    networks:
+      - polyglot-network
+
+networks:
+  polyglot-network:
+    name: polyglot-network
+    driver: bridge
