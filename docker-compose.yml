@@ -17,6 +17,6 @@ services:
     ports:
       - "9090:9090" 
 
-  networks:
-    default:
-      name: app-network
+networks:
+  default:
+    name: app-network
