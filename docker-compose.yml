@@ -1,0 +1,22 @@
+services:
+  frontend:
+    build: ./frontend
+    ports:
+      - "5050:5050"
+    depends_on:
+      - dotnet-api
+      - go-api
+
+  dotnet-api:
+    build: ./dotnet-api
+    ports:
+      - "8080:8080"
+
+  go-api:
+    build: ./go-api
+    ports:
+      - "9090:9090" 
+
+  networks:
+    default:
+      name: app-network
