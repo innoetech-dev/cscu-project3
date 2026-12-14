@@ -1,0 +1,11 @@
+﻿{
+  "agentId": 2,
+  "agentName": "DESKTOP-J957OOS",
+  "poolId": 1,
+  "poolName": "Default",
+  "serverUrl": "https://pipelinesghubeus24.actions.githubusercontent.com/RZyEC6dDU1zi8Tg0bIHelQtBSRtAFsW4JqwoAB44VbNEOrSxd8/",
+  "gitHubUrl": "https://github.com/whoisbianka/CSC424-Project3",
+  "workFolder": "_work",
+  "useV2Flow": true,
+  "serverUrlV2": "https://broker.actions.githubusercontent.com/"
+}
