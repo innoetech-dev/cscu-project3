@@ -16,7 +16,14 @@ services:
     build: ./go-api
     ports:
       - "9090:9090" 
-
+  nginx:
+    build: ./nginx
+    ports:
+      - "80:80"
+    depends_on:
+      - frontend
+      - dotnet-api
+      - go-api
 networks:
   default:
     name: app-network
