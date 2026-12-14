@@ -1,0 +1,34 @@
+services:
+  frontend:
+    image: ${DOCKERHUB_USERNAME}/frontend:${IMAGE_TAG}
+    ports:
+      - "5000:5000"
+    environment:
+      DOTNET_API_URL: http://dotnet-api:8080
+      GO_API_URL: http://go-api:9090
+    depends_on:
+      - dotnet-api
+      - go-api
+
+  dotnet-api:
+    image: ${DOCKERHUB_USERNAME}/dotnet-api:${IMAGE_TAG}
+    ports:
+      - "8080:8080"
+
+  go-api:
+    image: ${DOCKERHUB_USERNAME}/go-api:${IMAGE_TAG}
+    ports:
+      - "9090:9090"
+
+  nginx:
+    image: ${DOCKERHUB_USERNAME}/nginx:${IMAGE_TAG}
+    ports:
+      - "80:80"
+    depends_on:
+      - frontend
+      - dotnet-api
+      - go-api
+
+networks:
+  default:
+    name: app-network
